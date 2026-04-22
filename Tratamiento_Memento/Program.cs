@@ -96,27 +96,6 @@
             Console.Write("Nombre del paciente: ");
             tratamiento.Paciente = Console.ReadLine();
 
-            Console.Write("Medicamento prescrito: ");
-            tratamiento.MedicamentoPrescrito = Console.ReadLine();
-
-            Console.Write("Horario (ejemplo: Cada 8 horas): ");
-            tratamiento.Horario = Console.ReadLine();
-
-            Console.Write("Tiempo del tratamiento (ejemplo: 5 días): ");
-            tratamiento.TiempoTratamiento = Console.ReadLine();
-
-            Console.Write("Dosis (ejemplo: 500 mg): ");
-            tratamiento.Dosis = Console.ReadLine();
-
-            Console.Write("Vía de administración (ejemplo: Oral, Intravenosa): ");
-            tratamiento.ViaAdministracion = Console.ReadLine();
-
-            Console.Write("Médico tratante: ");
-            tratamiento.MedicoTratante = Console.ReadLine();
-
-            Console.Write("Escribe la receta médica: ");
-            tratamiento.RecetaMedica = Console.ReadLine();
-
             // Limpiar la lista actual antes de volver a capturarla
             tratamiento.ListaMedicamentos.Clear();
 
@@ -131,12 +110,35 @@
                     Console.Write($"Medicamento #{i + 1}: ");
                     string medicamento = Console.ReadLine();
 
+                    Console.Write("Dosis (ejemplo: 1 tableta de 500 mg): ");
+                    tratamiento.Dosis = Console.ReadLine();
+
+                    Console.Write("Horario (ejemplo: Cada 8 horas): ");
+                    tratamiento.Horario = Console.ReadLine();
+
+                    Console.Write("Tiempo del tratamiento (ejemplo: 5 días): ");
+                    tratamiento.TiempoTratamiento = Console.ReadLine();
+
+
+                    Console.Write("Vía de administración (ejemplo: Oral, Intravenosa): ");
+                    tratamiento.ViaAdministracion = Console.ReadLine();
+
+
                     if (!string.IsNullOrWhiteSpace(medicamento))
                     {
                         tratamiento.ListaMedicamentos.Add(medicamento);
                     }
                 }
             }
+
+
+            Console.Write("Médico tratante: ");
+            tratamiento.MedicoTratante = Console.ReadLine();
+
+            Console.Write("Observaciones / Notas: ");
+            tratamiento.RecetaMedica = Console.ReadLine();
+
+
 
             Console.WriteLine("Receta médica capturada correctamente.\n");
         }
